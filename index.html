@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>papaya berry — Premium Phone Covers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F2;
+    --fg: #111;
+    --muted: #888;
+    --accent: #C8A96E;
+    --card-bg: #fff;
+    --border: rgba(0,0,0,0.08);
+    --radius: 20px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 64px;
+    background: rgba(247,245,242,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; letter-spacing: 0.06em; font-weight: 600;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 14px; text-decoration: none; color: var(--muted);
+    transition: color .2s; letter-spacing: 0.04em;
+  }
+  .nav-links a:hover { color: var(--fg); }
+  .nav-cart {
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--fg); color: #fff; border: none; cursor: pointer;
+    padding: 10px 24px; border-radius: 100px; transition: opacity .2s;
+  }
+  .nav-cart:hover { opacity: 0.8; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center;
+    padding: 120px 24px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #EDE9E3 0%, var(--bg) 100%);
+  }
+  .hero-eyebrow {
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 24px; position: relative; z-index: 1;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    line-height: 1.05; font-weight: 600;
+    position: relative; z-index: 1; max-width: 900px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: 18px; color: var(--muted); margin-top: 28px;
+    font-weight: 300; max-width: 480px; line-height: 1.6;
+    position: relative; z-index: 1;
+  }
+  .hero-cta {
+    margin-top: 48px; display: flex; gap: 16px; position: relative; z-index: 1;
+  }
+  .btn-primary {
+    background: var(--fg); color: #fff; border: none; cursor: pointer;
+    padding: 16px 40px; border-radius: 100px; font-size: 15px;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    transition: transform .2s, opacity .2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); opacity: 0.88; }
+  .btn-outline {
+    background: transparent; color: var(--fg);
+    border: 1.5px solid rgba(0,0,0,0.2); cursor: pointer;
+    padding: 16px 40px; border-radius: 100px; font-size: 15px;
+    font-family: 'DM Sans', sans-serif; font-weight: 400;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-outline:hover { border-color: var(--fg); background: rgba(0,0,0,0.03); }
+
+  /* FLOATING PHONES in hero */
+  .hero-phones {
+    position: relative; z-index: 1; margin-top: 64px;
+    display: flex; gap: 24px; align-items: flex-end; justify-content: center;
+  }
+  .hero-phone {
+    width: 120px; border-radius: 24px; overflow: hidden;
+    box-shadow: 0 32px 64px rgba(0,0,0,0.12);
+    transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  .hero-phone:nth-child(2) { transform: translateY(-20px); }
+  .hero-phone:nth-child(1), .hero-phone:nth-child(3) { transform: translateY(0); }
+  .hero-phone:hover { transform: translateY(-30px) !important; }
+  .hero-phone img { width: 100%; display: block; }
+  .phone-mockup {
+    width: 120px; height: 200px; border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; position: relative; overflow: hidden;
+  }
+  .phone-mockup::before {
+    content: ''; position: absolute; inset: 0;
+    border-radius: 24px; border: 2px solid rgba(255,255,255,0.5);
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    overflow: hidden; background: var(--fg); padding: 18px 0;
+  }
+  .marquee {
+    display: flex; gap: 48px; width: max-content;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee span {
+    font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #fff; white-space: nowrap; font-weight: 300;
+  }
+  .marquee span.dot { color: var(--accent); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTION */
+  section { padding: 100px 48px; }
+  .section-label {
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px); font-weight: 600; line-height: 1.15;
+    max-width: 600px;
+  }
+
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex; gap: 10px; flex-wrap: wrap; margin: 48px 0 56px;
+  }
+  .filter-btn {
+    padding: 10px 22px; border-radius: 100px; font-size: 13px;
+    border: 1.5px solid var(--border); background: transparent;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all .2s; letter-spacing: 0.04em;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--fg); color: #fff; border-color: var(--fg);
+  }
+
+  /* PRODUCT GRID */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
+  }
+  .product-card {
+    background: var(--card-bg); border-radius: var(--radius);
+    overflow: hidden; cursor: pointer;
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.12);
+  }
+  .product-img {
+    aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center;
+    font-size: 80px; position: relative; overflow: hidden;
+  }
+  .product-badge {
+    position: absolute; top: 16px; right: 16px;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--fg); color: #fff;
+    padding: 5px 12px; border-radius: 100px;
+  }
+  .product-badge.new { background: var(--accent); color: #fff; }
+  .product-info { padding: 20px 24px 24px; }
+  .product-name {
+    font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .product-compat { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-size: 18px; font-weight: 500; }
+  .order-btn {
+    font-size: 13px; font-family: 'DM Sans', sans-serif;
+    background: var(--fg); color: #fff; border: none; cursor: pointer;
+    padding: 10px 20px; border-radius: 100px; transition: opacity .2s;
+    letter-spacing: 0.04em;
+  }
+  .order-btn:hover { opacity: 0.75; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200; display: none;
+    background: rgba(0,0,0,0.5); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 28px; max-width: 700px; width: 100%;
+    max-height: 90vh; overflow-y: auto;
+    animation: slideUp .35s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 32px 0;
+  }
+  .modal-close {
+    width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--border);
+    background: none; cursor: pointer; font-size: 18px; display: flex;
+    align-items: center; justify-content: center; transition: background .2s;
+  }
+  .modal-close:hover { background: var(--bg); }
+  .modal-body { padding: 24px 32px 32px; display: flex; gap: 32px; }
+  .modal-img {
+    width: 200px; flex-shrink: 0; aspect-ratio: 3/4; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center; font-size: 80px;
+  }
+  .modal-details { flex: 1; }
+  .modal-name {
+    font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 600; margin-bottom: 6px;
+  }
+  .modal-compat { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+  .modal-price { font-size: 26px; font-weight: 500; margin-bottom: 24px; color: var(--accent); }
+  .modal-desc { font-size: 15px; color: #555; line-height: 1.7; margin-bottom: 28px; }
+
+  /* ORDER FORM */
+  .order-form label {
+    display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 6px; margin-top: 16px;
+  }
+  .order-form input, .order-form select, .order-form textarea {
+    width: 100%; padding: 12px 16px; border-radius: 12px;
+    border: 1.5px solid var(--border); font-family: 'DM Sans', sans-serif;
+    font-size: 15px; background: var(--bg); outline: none;
+    transition: border-color .2s;
+  }
+  .order-form input:focus, .order-form select:focus, .order-form textarea:focus {
+    border-color: var(--fg);
+  }
+  .order-form textarea { resize: none; height: 80px; }
+  .submit-btn {
+    margin-top: 24px; width: 100%; padding: 16px;
+    background: var(--fg); color: #fff; border: none; border-radius: 14px;
+    font-size: 16px; font-family: 'DM Sans', sans-serif; font-weight: 500;
+    cursor: pointer; transition: opacity .2s;
+  }
+  .submit-btn:hover { opacity: 0.82; }
+  .success-msg {
+    display: none; text-align: center; padding: 24px 0;
+  }
+  .success-icon { font-size: 48px; margin-bottom: 12px; }
+  .success-msg h3 {
+    font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 8px;
+  }
+  .success-msg p { color: var(--muted); font-size: 15px; }
+
+  /* FEATURES */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px; margin-top: 56px;
+  }
+  .feature-card {
+    background: var(--card-bg); border-radius: 20px; padding: 32px 28px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+  .feature-icon { font-size: 32px; margin-bottom: 16px; }
+  .feature-title { font-size: 17px; font-weight: 500; margin-bottom: 8px; }
+  .feature-desc { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  /* FOOTER */
+  footer {
+    background: var(--fg); color: #fff; padding: 60px 48px 40px;
+  }
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    flex-wrap: wrap; gap: 32px;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600;
+  }
+  .footer-tagline { font-size: 14px; color: rgba(255,255,255,0.4); margin-top: 6px; }
+  .footer-links { display: flex; gap: 48px; }
+  .footer-col h4 { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; color: rgba(255,255,255,0.4); }
+  .footer-col a { display: block; font-size: 15px; color: rgba(255,255,255,0.75); text-decoration: none; margin-bottom: 10px; transition: color .2s; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom { padding-top: 32px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    section { padding: 60px 24px; }
+    .modal-body { flex-direction: column; }
+    .modal-img { width: 100%; }
+    .footer-links { gap: 24px; }
+    .hero-phones { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">papaya berry</div>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#features">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cart" onclick="scrollToShop()">Shop Now</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">Premium Phone Covers</p>
+  <h1>Protect in <em>style,</em><br>express yourself.</h1>
+  <p class="hero-sub">Handcrafted cases for every mood. Built to last, designed to turn heads.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="scrollToShop()">Explore Designs</button>
+    <button class="btn-outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Learn More</button>
+  </div>
+  <div class="hero-phones">
+    <div class="hero-phone">
+      <div class="phone-mockup" style="background:linear-gradient(135deg,#f9e4bc,#f0c060);">🌙</div>
+    </div>
+    <div class="hero-phone">
+      <div class="phone-mockup" style="background:linear-gradient(135deg,#d4e8ff,#7eb5f5);">🌊</div>
+    </div>
+    <div class="hero-phone">
+      <div class="phone-mockup" style="background:linear-gradient(135deg,#ffd6e0,#ff85a1);">🌸</div>
+    </div>
+    <div class="hero-phone">
+      <div class="phone-mockup" style="background:linear-gradient(135deg,#c8f5d4,#4caf73);">🌿</div>
+    </div>
+    <div class="hero-phone">
+      <div class="phone-mockup" style="background:linear-gradient(135deg,#ede0ff,#a57fe0);">✨</div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>Premium Materials</span><span class="dot">✦</span>
+    <span>Free Shipping Over $50</span><span class="dot">✦</span>
+    <span>100% MagSafe Compatible</span><span class="dot">✦</span>
+    <span>30-Day Returns</span><span class="dot">✦</span>
+    <span>Lifetime Warranty</span><span class="dot">✦</span>
+    <span>Premium Materials</span><span class="dot">✦</span>
+    <span>Free Shipping Over $50</span><span class="dot">✦</span>
+    <span>100% MagSafe Compatible</span><span class="dot">✦</span>
+    <span>30-Day Returns</span><span class="dot">✦</span>
+    <span>Lifetime Warranty</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- SHOP SECTION -->
+<section id="shop">
+  <p class="section-label">The Collection</p>
+  <h2 class="section-title">Find your perfect cover.</h2>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('minimal', this)">Minimal</button>
+    <button class="filter-btn" onclick="filterProducts('nature', this)">Nature</button>
+    <button class="filter-btn" onclick="filterProducts('abstract', this)">Abstract</button>
+    <button class="filter-btn" onclick="filterProducts('luxury', this)">Luxury</button>
+    <button class="filter-btn" onclick="filterProducts('fun', this)">Fun</button>
+  </div>
+
+  <div class="product-grid" id="product-grid"></div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" style="background: #111; margin: 0; border-radius: 40px 40px 0 0;">
+  <p class="section-label" style="color: var(--accent);">Why papaya berry</p>
+  <h2 class="section-title" style="color: #fff;">Built different,<br>every time.</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <div class="feature-title">Military-Grade Protection</div>
+      <div class="feature-desc">Every case passes 12-foot drop tests. Your phone stays safe, your style stays sharp.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎨</div>
+      <div class="feature-title">Artist-Designed Prints</div>
+      <div class="feature-desc">Collaborating with independent artists worldwide for prints you won't find anywhere else.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">♻️</div>
+      <div class="feature-title">Eco-Friendly Materials</div>
+      <div class="feature-desc">Made from recycled polycarbonate and plant-based inks. Looking good, doing good.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title">MagSafe Ready</div>
+      <div class="feature-desc">Full MagSafe compatibility across all iPhone 12–16 models. No compromises.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">papaya berry</div>
+      <div class="footer-tagline">Premium cases, personal expression.</div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#shop">All Designs</a>
+        <a href="#shop">New Arrivals</a>
+        <a href="#shop">Best Sellers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="mailto:hello@casehaus.com">hello@casehaus.com</a>
+        <a href="#">Order Tracking</a>
+        <a href="#">Returns</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 papaya berry. All rights reserved.</div>
+    <div class="footer-copy">Made with care.</div>
+  </div>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <span id="modal-tag" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Place Order</span>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-img" id="modal-img"></div>
+      <div class="modal-details">
+        <div class="modal-name" id="modal-name"></div>
+        <div class="modal-compat" id="modal-compat"></div>
+        <div class="modal-price" id="modal-price"></div>
+        <div class="modal-desc" id="modal-desc"></div>
+
+        <div class="order-form" id="order-form">
+          <label>Your Name</label>
+          <input type="text" id="f-name" placeholder="Jane Appleseed" />
+          <label>Email Address</label>
+          <input type="email" id="f-email" placeholder="jane@email.com" />
+          <label>Phone Model</label>
+          <select id="f-model">
+            <option value="">Select your phone</option>
+            <option>iPhone 16 Pro Max</option>
+            <option>iPhone 16 Pro</option>
+            <option>iPhone 16 Plus</option>
+            <option>iPhone 16</option>
+            <option>iPhone 15 Pro Max</option>
+            <option>iPhone 15 Pro</option>
+            <option>iPhone 15</option>
+            <option>iPhone 14 Pro Max</option>
+            <option>iPhone 14 Pro</option>
+            <option>iPhone 14</option>
+            <option>Samsung Galaxy S25 Ultra</option>
+            <option>Samsung Galaxy S25+</option>
+            <option>Samsung Galaxy S24</option>
+            <option>Google Pixel 9 Pro</option>
+            <option>Google Pixel 9</option>
+          </select>
+          <label>Delivery Address</label>
+          <input type="text" id="f-address" placeholder="123 Main St, City, State" />
+          <label>Notes (optional)</label>
+          <textarea id="f-notes" placeholder="Any special requests..."></textarea>
+          <button class="submit-btn" onclick="submitOrder()">Place Order →</button>
+        </div>
+
+        <div class="success-msg" id="success-msg">
+          <div class="success-icon">🎉</div>
+          <h3>Order Received!</h3>
+          <p>Thanks for your order. We'll email you a confirmation and tracking details within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const products = [
+  {
+    id: 1, name: "Blue Cherry", category: "luxury",
+    img: "images/blue-cherry.jpeg", 
+    emoji: "🖤", bg: "linear-gradient(135deg,#2c2c2c,#555,#2c2c2c)",
+    compat: "iPhone 14–16 · Samsung S23–S25", price: "$34.99",
+    badge: "Best Seller",
+    desc: "Elegant marble-inspired pattern in deep charcoal tones. Premium matte finish with anti-fingerprint coating. Raised lips protect your camera and screen.",
+  },
+  {
+    id: 2, name: "Ocean Drift", category: "nature",
+    img: "images/ocean-drift.jpg",
+    emoji: "🌊", bg: "linear-gradient(135deg,#a8d8ea,#0077b6)",
+    compat: "iPhone 14–16 · Samsung S23–S25", price: "$29.99",
+    badge: "New", badgeType: "new",
+    desc: "Inspired by the Pacific's shifting blues. A watercolor tide that flows across your phone — calming, fluid, and completely unique.",
+  },
+  {
+    id: 3, name: "Golden Hour", category: "abstract",
+    img: "images/golden-hour.jpg",
+    emoji: "🌅", bg: "linear-gradient(135deg,#f9c74f,#f3722c)",
+    compat: "iPhone 12–16 · Pixel 8–9", price: "$31.99",
+    badge: null,
+    desc: "Captures that 15-minute window when everything turns gold. Warm gradient meets abstract brush strokes in a case that feels like summer.",
+  },
+  {
+    id: 4, name: "Petal Soft", category: "nature",
+    img: "images/petal-soft.jpg",
+    emoji: "🌸", bg: "linear-gradient(135deg,#ffd6e0,#ffaac4)",
+    compat: "iPhone 14–16 · Samsung S24–S25", price: "$29.99",
+    badge: "New", badgeType: "new",
+    desc: "Delicate cherry blossom print with a soft-touch matte finish. Feminine, elegant, and surprisingly tough — just like you.",
+  },
+  {
+    id: 5, name: "Void Black", category: "minimal",
+    img: "images/void-black.jpg",
+    emoji: "⬛", bg: "#0a0a0a",
+    compat: "All models available", price: "$24.99",
+    badge: null,
+    desc: "Pure, uncompromising black. No patterns, no noise — just a sleek obsidian surface that puts your phone front and center.",
+  },
+  {
+    id: 6, name: "Forest Floor", category: "nature",
+    img: "images/forest-floor.jpg",
+    emoji: "🌿", bg: "linear-gradient(135deg,#2d6a4f,#95d5b2)",
+    compat: "iPhone 14–16 · Samsung S23–S25", price: "$31.99",
+    badge: null,
+    desc: "Rich botanical greens layered like a forest canopy. Printed with plant-based inks on 100% recycled polycarbonate.",
+  },
+  {
+    id: 7, name: "Prism Break", category: "abstract",
+    img: "images/prism-break.jpg",
+    emoji: "🔮", bg: "linear-gradient(135deg,#7b2d8b,#c084fc,#60a5fa)",
+    compat: "iPhone 13–16 · Pixel 8–9", price: "$34.99",
+    badge: "Best Seller",
+    desc: "A geometric prism shattering across your case in iridescent color. Bold and head-turning — no two lighting conditions look the same.",
+  },
+  {
+    id: 8, name: "Laughing Suns", category: "fun",
+    img: "images/laughing-suns.jpg",
+    emoji: "☀️", bg: "linear-gradient(135deg,#fde74c,#f9c74f)",
+    compat: "iPhone 14–16 · Samsung S23–S25", price: "$27.99",
+    badge: null,
+    desc: "A retro grid of happy suns that bring 70s vibes straight to your pocket. Groovy, bright, and impossible not to smile at.",
+  },
+  {
+    id: 9, name: "Ghost White", category: "minimal",
+    img: "images/ghost-white.jpg",
+    emoji: "🤍", bg: "linear-gradient(135deg,#f8f8f8,#e8e8e8)",
+    compat: "All models available", price: "$22.99",
+    badge: null,
+    desc: "Cloud-white clarity with a silky semi-transparent finish. Shows off your phone's original color while keeping it pristine.",
+  },
+  {
+    id: 10, name: "Gold Leaf", category: "luxury",
+    img: "images/gold-leaf.jpg",
+    emoji: "✨", bg: "linear-gradient(135deg,#bfa046,#f0d060,#bfa046)",
+    compat: "iPhone 14–16 · Samsung S25 Ultra", price: "$42.99",
+    badge: null,
+    desc: "Real gold leaf suspended in a crystal-clear case. Every piece is unique — the leaf settles differently in every case we make.",
+  },
+  {
+    id: 11, name: "Galaxy Fade", category: "abstract",
+    img: "images/galaxy-fade.jpg",
+    emoji: "🌌", bg: "linear-gradient(135deg,#0d0221,#4a0e8f,#240046)",
+    compat: "iPhone 13–16 · Samsung S23–S25", price: "$33.99",
+    badge: "New", badgeType: "new",
+    desc: "A deep-space gradient printed at 600 DPI. Stars, nebulae, and cosmic dust swirl across a case that feels truly infinite.",
+  },
+  {
+    id: 12, name: "Candy Chaos", category: "fun",
+    img: "images/candy-chaos.jpg",
+    emoji: "🍬", bg: "linear-gradient(135deg,#ff6eb4,#ffd166,#06d6a0)",
+    compat: "iPhone 14–16 · Pixel 9", price: "$27.99",
+    badge: null,
+    desc: "Confetti, sprinkles, and candy wrappers in a pop-art explosion. Life's too short for boring cases.",
+  },
+];
+
+let currentProduct = null;
+
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('product-grid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" onclick="openModal(${p.id})">
+      <div class="product-img">
+        <img src="${p.img}" style="width:100%;height:100%;object-fit:cover;" alt="${p.name}" />
+        ${p.badge ? `<div class="product-badge ${p.badgeType || ''}">${p.badge}</div>` : ''}
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-compat">${p.compat}</div>
+        <div class="product-footer">
+          <div class="product-price">${p.price}</div>
+          <button class="order-btn" onclick="event.stopPropagation();openModal(${p.id})">Order →</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function openModal(id) {
+  currentProduct = products.find(p => p.id === id);
+  document.getElementById('modal-img').style.background = '';
+  document.getElementById('modal-img').innerHTML = `<img src="${currentProduct.img}" style="width:100%;height:100%;object-fit:cover;border-radius:16px;" alt="${currentProduct.name}" />`;
+  document.getElementById('modal-name').textContent = currentProduct.name;
+  document.getElementById('modal-compat').textContent = currentProduct.compat;
+  document.getElementById('modal-price').textContent = currentProduct.price;
+  document.getElementById('modal-desc').textContent = currentProduct.desc;
+  document.getElementById('order-form').style.display = 'block';
+  document.getElementById('success-msg').style.display = 'none';
+  ['f-name','f-email','f-model','f-address','f-notes'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el.tagName === 'SELECT') el.selectedIndex = 0;
+    else el.value = '';
+  });
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function submitOrder() {
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const model = document.getElementById('f-model').value;
+  const address = document.getElementById('f-address').value.trim();
+  if (!name || !email || !model || !address) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+  document.getElementById('order-form').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'block';
+}
+
+function scrollToShop() {
+  document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+}
+
+renderProducts();
+</script>
+</body>
+</html>
